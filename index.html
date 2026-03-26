@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gian Marco Settembrini — Consultor Gastronómico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --cream: #F5EFE6;
+    --dark: #1A1410;
+    --warm-brown: #3D2B1F;
+    --gold: #C9974A;
+    --gold-light: #E8C07A;
+    --text-muted: #8A7060;
+    --border: rgba(201, 151, 74, 0.25);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--dark);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ---- NOISE TEXTURE OVERLAY ---- */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* ---- TYPOGRAPHY ---- */
+  h1, h2, h3, blockquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    line-height: 1.15;
+  }
+
+  .display {
+    font-size: clamp(3.2rem, 7vw, 6.5rem);
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+
+  .display em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  h2 {
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    letter-spacing: -0.01em;
+  }
+
+  h2 em { font-style: italic; color: var(--gold); }
+
+  h3 {
+    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+    font-weight: 400;
+  }
+
+  p {
+    font-size: clamp(1rem, 1.5vw, 1.15rem);
+    line-height: 1.75;
+    color: rgba(245, 239, 230, 0.82);
+  }
+
+  /* ---- LAYOUT ---- */
+  .container {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 clamp(1.5rem, 5vw, 3rem);
+  }
+
+  section { position: relative; }
+
+  /* ---- HORIZONTAL RULE ---- */
+  .ornament {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0 auto;
+  }
+
+  .ornament::before,
+  .ornament::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .ornament-icon {
+    color: var(--gold);
+    font-size: 1.1rem;
+    letter-spacing: 0.3em;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    padding: 2rem clamp(1.5rem, 5vw, 3rem);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: linear-gradient(to bottom, rgba(26,20,16,0.95) 0%, transparent 100%);
+    backdrop-filter: blur(2px);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cream);
+    text-decoration: none;
+    opacity: 0.9;
+  }
+
+  .nav-cta {
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 2px;
+    transition: opacity 0.2s;
+  }
+
+  .nav-cta:hover { opacity: 0.7; }
+
+  /* ---- HERO ---- */
+  #hero {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem clamp(1.5rem, 5vw, 3rem) 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #hero::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 65vw;
+    height: 65vw;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,151,74,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-headline {
+    opacity: 0;
+    animation: fadeUp 0.9s 0.4s forwards;
+    max-width: 820px;
+  }
+
+  .hero-sub {
+    margin-top: 2.5rem;
+    max-width: 560px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.7s forwards;
+  }
+
+  .hero-sub p {
+    font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+    color: rgba(245, 239, 230, 0.75);
+  }
+
+  .hero-cta-group {
+    margin-top: 3.5rem;
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.9s 1s forwards;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 1.1rem 2.4rem;
+    transition: background 0.25s, transform 0.2s;
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+  }
+
+  .hero-proof {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+  }
+
+  .hero-proof strong {
+    color: var(--cream);
+    font-weight: 400;
+  }
+
+  /* ---- STAT BAR ---- */
+  #stats {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 3rem clamp(1.5rem, 5vw, 3rem);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 920px;
+    margin: 0 auto;
+  }
+
+  .stat-item { text-align: center; }
+
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 5vw, 4rem);
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+    display: block;
+  }
+
+  /* ---- PROBLEM ---- */
+  #problem {
+    padding: 8rem clamp(1.5rem, 5vw, 3rem);
+  }
+
+  .problem-intro {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 300;
+    line-height: 1.5;
+    color: rgba(245,239,230,0.9);
+    max-width: 700px;
+    margin-bottom: 4rem;
+    border-left: 2px solid var(--gold);
+    padding-left: 2rem;
+  }
+
+  .problem-list {
+    list-style: none;
+    display: grid;
+    gap: 1.5rem;
+    max-width: 680px;
+  }
+
+  .problem-list li {
+    display: flex;
+    gap: 1.2rem;
+    align-items: flex-start;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: rgba(245, 239, 230, 0.8);
+  }
+
+  .problem-list li::before {
+    content: '—';
+    color: var(--gold);
+    flex-shrink: 0;
+    margin-top: 0.05em;
+  }
+
+  /* ---- STORY SECTION ---- */
+  #story {
+    padding: 8rem clamp(1.5rem, 5vw, 3rem);
+    background: rgba(255,255,255,0.022);
+  }
+
+  .story-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+
+  .story-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+    margin-top: 3.5rem;
+  }
+
+  .story-text p + p { margin-top: 1.4rem; }
+
+  .story-callout {
+    background: rgba(201, 151, 74, 0.08);
+    border: 1px solid var(--border);
+    padding: 2.5rem;
+    position: sticky;
+    top: 8rem;
+  }
+
+  .callout-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    display: block;
+  }
+
+  .callout-text {
+    font-size: 0.9rem;
+    color: rgba(245,239,230,0.7);
+    margin-top: 1rem;
+    line-height: 1.6;
+  }
+
+  .callout-source {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 1.5rem;
+    display: block;
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+  }
+
+  /* ---- BIO ---- */
+  #bio {
+    padding: 8rem clamp(1.5rem, 5vw, 3rem);
+  }
+
+  .bio-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 5rem;
+    align-items: start;
+    margin-top: 3.5rem;
+  }
+
+  .bio-aside {
+    position: sticky;
+    top: 8rem;
+  }
+
+  .bio-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    line-height: 1.2;
+  }
+
+  .bio-title {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 0.7rem;
+    display: block;
+  }
+
+  .bio-separator {
+    width: 2rem;
+    height: 1px;
+    background: var(--border);
+    margin: 1.5rem 0;
+  }
+
+  .bio-location {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .bio-main p + p { margin-top: 1.4rem; }
+
+  .timeline {
+    margin-top: 3rem;
+    display: grid;
+    gap: 1.8rem;
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 5rem 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .timeline-year {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    color: var(--gold);
+    text-align: right;
+    padding-top: 0.1em;
+    letter-spacing: 0.05em;
+  }
+
+  .timeline-event {
+    font-size: 0.9rem;
+    color: rgba(245,239,230,0.75);
+    line-height: 1.5;
+    border-left: 1px solid var(--border);
+    padding-left: 1.5rem;
+  }
+
+  .timeline-event strong {
+    color: var(--cream);
+    font-weight: 400;
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+
+  /* ---- SERVICES ---- */
+  #services {
+    padding: 8rem clamp(1.5rem, 5vw, 3rem);
+    background: rgba(255,255,255,0.022);
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    margin-top: 4rem;
+    border: 1px solid var(--border);
+  }
+
+  .service-card {
+    padding: 2.8rem;
+    border: 1px solid var(--border);
+    position: relative;
+    transition: background 0.3s;
+  }
+
+  .service-card:hover {
+    background: rgba(201, 151, 74, 0.05);
+  }
+
+  .service-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+
+  .service-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .service-desc {
+    font-size: 0.9rem;
+    color: rgba(245,239,230,0.68);
+    line-height: 1.65;
+  }
+
+  .service-items {
+    list-style: none;
+    margin-top: 1.5rem;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .service-items li {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    padding-left: 1rem;
+    position: relative;
+  }
+
+  .service-items li::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+  }
+
+  /* ---- PROOF / QUOTE ---- */
+  #proof {
+    padding: 8rem clamp(1.5rem, 5vw, 3rem);
+  }
+
+  .proof-quote {
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  blockquote {
+    font-size: clamp(1.5rem, 3vw, 2.3rem);
+    font-weight: 300;
+    line-height: 1.4;
+    color: var(--cream);
+    position: relative;
+  }
+
+  blockquote::before {
+    content: '\201C';
+    font-size: 8rem;
+    color: var(--gold);
+    opacity: 0.2;
+    position: absolute;
+    top: -2.5rem;
+    left: -1rem;
+    font-family: 'Cormorant Garamond', serif;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .quote-attr {
+    margin-top: 2rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* ---- CTA FINAL ---- */
+  #cta {
+    padding: 9rem clamp(1.5rem, 5vw, 3rem);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #cta::before {
+    content: '';
+    position: absolute;
+    bottom: -20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70vw;
+    height: 70vw;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,151,74,0.07) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .cta-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+
+  .cta-headline { max-width: 700px; margin: 0 auto; }
+
+  .cta-sub {
+    max-width: 520px;
+    margin: 2rem auto 0;
+    text-align: center;
+  }
+
+  .cta-email-block {
+    margin-top: 3.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2rem;
+  }
+
+  .cta-fine {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* ---- FOOTER ---- */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2.5rem clamp(1.5rem, 5vw, 3rem);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    color: rgba(245,239,230,0.5);
+  }
+
+  .footer-copy {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* ---- ANIMATIONS ---- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.75s ease, transform 0.75s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 760px) {
+    .story-content,
+    .bio-grid { grid-template-columns: 1fr; gap: 3rem; }
+
+    .story-callout,
+    .bio-aside { position: static; }
+
+    .services-grid { grid-template-columns: 1fr; }
+
+    .stats-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+
+    .timeline-item { grid-template-columns: 4rem 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Gian Marco Settembrini</a>
+  <a href="mailto:settembrinigianmarco@gmail.com" class="nav-cta">Escribime</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container">
+    <p class="hero-eyebrow">Consultor Gastronómico · Córdoba, Argentina</p>
+    <h1 class="display hero-headline">
+      Si tu restaurante<br>
+      trabaja duro.<br>
+      <em>¿Por qué no estás ganando lo esperado?</em>
+    </h1>
+    <div class="hero-sub">
+      <p>La mayoría de los dueños de restaurante saben cocinar. Pocos saben que están perdiendo dinero todos los meses — sin darse cuenta.</p>
+    </div>
+    <div class="hero-cta-group">
+      <a href="mailto:settembrinigianmarco@gmail.com" class="btn-primary">Hablemos</a>
+      <span class="hero-proof">Sin compromiso &nbsp;·&nbsp; <strong>Primera consulta gratis</strong></span>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="stats-grid">
+    <div class="stat-item reveal">
+      <span class="stat-number">+27%</span>
+      <span class="stat-label">Ingresos recuperados en una pizzería cordobesa sin gastar un peso extra</span>
+    </div>
+    <div class="stat-item reveal">
+      <span class="stat-number">320</span>
+      <span class="stat-label">Personas atendidas en un solo servicio en España</span>
+    </div>
+    <div class="stat-item reveal">
+      <span class="stat-number">5+</span>
+      <span class="stat-label">Años de experiencia entre Córdoba y España</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="container">
+    <p class="story-label reveal">El problema real</p>
+
+    <div class="problem-intro reveal">
+      Trabajás igual o más que antes, pero las ganancias no reflejan ese esfuerzo. No sabés cómo incrementar el ticket medio. Pensas que tu personal no vende lo suficiente. 
+    </div>
+
+    <p class="reveal" style="margin-bottom: 2rem; max-width: 580px;">Si alguna de estas situaciones te suena conocida, seguí leyendo:</p>
+
+    <ul class="problem-list">
+      <li class="reveal">Tenés el local lleno algunos fines de semana, pero a fin de mes el dinero no aparece.</li>
+      <li class="reveal">Tus clientes no dejan reseñas, o las que dejan no te ayudan a crecer.</li>
+      <li class="reveal">Sabés que el menú podría vender más, pero no sabés exactamente cómo cambiarlo.</li>
+      <li class="reveal">Tu equipo trabaja, pero la experiencia del cliente no es la que soñaste cuando abriste.</li>
+      <li class="reveal">Estás por abrir y querés hacerlo bien desde el primer día, sin aprender a los golpes.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- STORY / CASO REAL -->
+<section id="story">
+  <div class="container">
+    <span class="story-label reveal">Un caso real</span>
+    <h2 class="reveal">Estaban perdiendo un 27% de ingresos<br><em>y nadie lo había visto.</em></h2>
+
+    <div class="story-content">
+      <div class="story-text">
+        <p class="reveal">Una pizzería tradicional de Córdoba. Más de 20 años en el mercado, horno de barro, ambiente familiar. Un local que hacía todo bien... o eso creían.</p>
+
+        <p class="reveal">Cuando me senté a revisar sus números, encontré algo que nadie del equipo había notado: la fórmula que usaban para calcular el precio de las pizzas mitad y mitad estaba mal. Dividían el precio de cada variedad por dos y los sumaban. Lógico, ¿no? Salvo que nadie hace eso en la industria.</p>
+
+        <p class="reveal">Lo correcto es cobrar el precio completo de la pizza más cara, porque estás usando ingredientes más costosos, ralentizando el servicio y aumentando el margen de error del personal. Todo eso tiene un costo. Y ese costo lo estaban absorbiendo ellos solos.</p>
+
+        <p class="reveal">Un cambio. Sin contratar a nadie nuevo. Sin gastar en publicidad. Sin modificar la calidad. Solo corregir una fórmula. Resultado: <strong style="color: var(--gold-light);">27% más de ingresos.</strong></p>
+
+        <p class="reveal">Y eso fue apenas lo primero que revisamos.</p>
+      </div>
+
+      <div class="story-callout reveal">
+        <span class="callout-number">+27%</span>
+        <p class="callout-text">De ingresos adicionales conseguidos corrigiendo un error que nadie había detectado en 20 años. Sin inversión extra. Sin cambiar la propuesta de valor del restaurante.</p>
+        <span class="callout-source">Pizzería tradicional · Córdoba, Argentina · 2026</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BIO -->
+<section id="bio">
+  <div class="container">
+    <div class="bio-grid">
+      <div class="bio-aside reveal">
+        <p class="bio-name">Gian Marco<br>Settembrini</p>
+        <span class="bio-title">Consultor Gastronómico</span>
+        <div class="bio-separator"></div>
+        <p class="bio-location">📍 Córdoba, Argentina<br>Formado en España</p>
+      </div>
+
+      <div class="bio-main">
+        <p class="reveal">Volví a Córdoba con algo que no se consigue en un curso: experiencia real, en sala, bajo presión, gestionando equipos y resolviendo problemas en el momento exacto en que ocurren.</p>
+
+        <p class="reveal">En España trabajé en Trattoria La Mila, un restaurante italiano donde no solo aprendí a gestionar la sala — llegué a ser encargado. Implementé estrategias de reseñas en Google que multiplicaron las visitas en dos semanas. Formé a personas sin experiencia y las convertí en camareros que creaban experiencias reales. Gestioné noches de 320 cubiertos.</p>
+
+        <p class="reveal">Hoy aplico todo eso en restaurantes cordobeses. Porque los problemas que vi en España — costos mal calculados, menús que no venden, clientes que nunca vuelven a dejar una reseña — son exactamente los mismos que veo acá.</p>
+
+        <div class="timeline reveal">
+          <div class="timeline-item">
+            <span class="timeline-year">2026</span>
+            <div class="timeline-event">
+              <strong>Regreso a Córdoba</strong>
+              Consultoría gastronómica. Primeros casos locales con resultados medibles.
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-year">2023–25</span>
+            <div class="timeline-event">
+              <strong>Encargado · Trattoria La Mila, España</strong>
+              Gestión de sala, equipo y estrategia digital. Récord de 320 cubiertos en una noche.
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-year">2021–23</span>
+            <div class="timeline-event">
+              <strong>Hostelería en España</strong>
+              Formación en operaciones gastronómicas, experiencia de cliente y liderazgo de equipos.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <span class="story-label reveal">Lo que puedo hacer por tu negocio</span>
+    <h2 class="reveal">Áreas donde los restaurantes<br><em>pierden dinero sin notarlo</em></h2>
+
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <span class="service-number">01</span>
+        <h3 class="service-title">Experiencia de Cliente & Reseñas</h3>
+        <p class="service-desc">Una buena experiencia no es casualidad. Es protocolo, formación y una tarjeta que te haga reír al final de la cena. Construyo sistemas para que tus clientes vuelvan y — encima — te recomienden.</p>
+        <ul class="service-items">
+          <li>Estrategia de reseñas en Google Maps</li>
+          <li>Protocolos de servicio al cliente</li>
+          <li>Capacitación del equipo de sala</li>
+          <li>Revisión del recorrido del cliente</li>
+        </ul>
+      </div>
+
+      <div class="service-card reveal">
+        <span class="service-number">02</span>
+        <h3 class="service-title">Menú & Ticket Promedio</h3>
+        <p class="service-desc">Un menú no es solo una lista de platos. Es la herramienta de venta más importante que tenés. Revisamos precios, estructura, descripciones y diseño para que venda más sin que nadie se sienta presionado.</p>
+        <ul class="service-items">
+          <li>Ingeniería de menú (menu engineering)</li>
+          <li>Optimización de precios y fórmulas de costo</li>
+          <li>Estrategia para aumentar el ticket promedio</li>
+          <li>Diseño y redacción del menú</li>
+        </ul>
+      </div>
+
+      <div class="service-card reveal">
+        <span class="service-number">03</span>
+        <h3 class="service-title">Reducción de Costos Operativos</h3>
+        <p class="service-desc">La plata que no gastás es la que no tenés que ganar. Analizamos compras, merma, turnos y fórmulas de costeo para que el mismo trabajo genere mejores resultados.</p>
+        <ul class="service-items">
+          <li>Auditoría de costos e ineficiencias</li>
+          <li>Revisión de estructura de personal</li>
+          <li>Análisis de proveedores y compras</li>
+          <li>Costeo real de platos</li>
+        </ul>
+      </div>
+
+      <div class="service-card reveal">
+        <span class="service-number">04</span>
+        <h3 class="service-title">Apertura de Restaurantes</h3>
+        <p class="service-desc">Abrir bien desde el principio es mucho más barato que corregir después. Te acompaño en el proceso para que no aprendas a los golpes — yo ya los di por vos.</p>
+        <ul class="service-items">
+          <li>Concepto, propuesta de valor y posicionamiento</li>
+          <li>Diseño del menú inicial y precios</li>
+          <li>Armado de protocolos y equipo</li>
+          <li>Estrategia de lanzamiento y primeras reseñas</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF QUOTE -->
+<section id="proof">
+  <div class="container">
+    <div class="proof-quote">
+      <blockquote class="reveal">
+        "Si una pizzería con 20 años en el mercado no vio algo tan evidente, ¿cuántos restaurantes estarán cometiendo errores similares?"
+      </blockquote>
+      <p class="quote-attr reveal">— Gian Marco Settembrini</p>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section id="cta">
+  <div class="container">
+    <span class="cta-label reveal">¿Hablamos?</span>
+    <h2 class="cta-headline reveal">Si trabajás mucho y las ganancias no lo reflejan,<br><em>hay algo para revisar.</em></h2>
+    <div class="cta-sub reveal">
+      <p>Mandame un email contándome en qué situación está tu restaurante o tu proyecto. Sin formularios complicados, sin pasos. Solo escribime.</p>
+    </div>
+    <div class="cta-email-block reveal">
+      <a href="mailto:settembrinigianmarco@gmail.com" class="btn-primary">settembrinigianmarco@gmail.com</a>
+      <p class="cta-fine">Primera consulta sin costo · Respondo en menos de 24 horas</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-name">Gian Marco Settembrini</span>
+  <span class="footer-copy">Consultor Gastronómico · Córdoba, Argentina</span>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
